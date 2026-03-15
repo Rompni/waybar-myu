@@ -2,16 +2,16 @@
 
 set -e
 
-echo "→ Instalando dependencias..."
+echo "→ Installing dependencies..."
 sudo pacman -S --needed --noconfirm waybar playerctl
 
-echo "→ Copiando configuración..."
+echo "→ Copying config files..."
 mkdir -p ~/.config/waybar
 cp config.jsonc ~/.config/waybar/config.jsonc
 cp style.css ~/.config/waybar/style.css
 
-echo "→ Reiniciando waybar..."
+echo "→ Restarting waybar..."
 killall waybar 2>/dev/null || true
 waybar &disown
 
-echo "✓ Listo."
+echo "✓ Done."

@@ -1,19 +1,20 @@
+Author: Andres Felipe Navarro - Rompni
 # waybar-myu
 
 Waybar theme with **Material You** colors, media controls, and a clean minimal layout.
 
-![preview](preview.png)
+![Preview](preview.png)
 
-## Características
+## Features
 
-- Tema Material You (colores generados con matugen)
-- Controles de media en la izquierda: botón anterior, título/artista, botón siguiente
-- Click en el título para pausar/reanudar
-- Funciona con Spotify, Firefox, Chromium, Brave, VLC (via MPRIS)
-- Reloj centrado con calendario en tooltip
-- Panel derecho: volumen, red, CPU, RAM, bandeja del sistema
+- Material You theme (colors generated with matugen)
+- Media controls on the left: previous button, title/artist, next button
+- Click on the title to play/pause
+- Works with Spotify, Firefox, Chromium, Brave, VLC (via MPRIS)
+- Centered clock with calendar tooltip
+- Right panel: volume, network, CPU, RAM, system tray
 
-## Requisitos
+## Requirements
 
 - `waybar`
 - `playerctl`
@@ -22,19 +23,27 @@ Waybar theme with **Material You** colors, media controls, and a clean minimal l
 sudo pacman -S waybar playerctl
 ```
 
-## Instalación
+## Installation
 
 ```bash
-git clone <url-del-repo>
+git clone <repo-url>
 cd waybar-myu
 chmod +x install.sh
 ./install.sh
 ```
 
-## Archivos
+## Uninstall
 
-| Archivo | Descripción |
+```bash
+chmod +x uninstall.sh
+./uninstall.sh
+```
+
+## Files
+
+| File | Description |
 |---|---|
-| `config.jsonc` | Módulos y comportamiento |
-| `style.css` | Estilos y colores |
-| `install.sh` | Script de instalación automática |
+| `config.jsonc` | Modules and behavior |
+| `style.css` | Styles and colors |
+| `install.sh` | Auto-install script |
+| `uninstall.sh` | Removal script |
