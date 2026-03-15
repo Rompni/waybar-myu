@@ -1,0 +1,149 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "spacing": 0,
+    "exclusive": true,
+    "passthrough": false,
+
+    "modules-left": [
+        "custom/prev",
+        "mpris",
+        "custom/next"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "cpu",
+        "memory",
+        "tray"
+    ],
+
+    "hyprland/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": false,
+        "format": "{icon}",
+        "format-icons": {
+            "active":  "󰮯",
+            "default": "󰊠",
+            "urgent":  "󰪞"
+        },
+        "persistent-workspaces": {
+            "*": 5
+        },
+        "on-scroll-up": "hyprctl dispatch workspace e+1",
+        "on-scroll-down": "hyprctl dispatch workspace e-1"
+    },
+
+    "hyprland/window": {
+        "max-length": 50,
+        "separate-outputs": true,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "󰈹  $1",
+            "(.*) - Chromium": "󰊯  $1",
+            "(.*) - fish": "  $1",
+            "(.*)": "  $1"
+        }
+    },
+
+    "clock": {
+        "format": "󰥔  {:%H:%M}",
+        "format-alt": "󰃭  {:%A, %d %B %Y}",
+        "tooltip-format": "<big>{:%B %Y}</big>\n<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "today": "<span color='#c3c6d6'><b>{}</b></span>"
+            }
+        }
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  Silenciado",
+        "format-bluetooth": "󰂰  {volume}%",
+        "format-bluetooth-muted": "󰂲  Silenciado",
+        "format-icons": {
+            "headphone": "󰋋",
+            "hands-free": "󰋋",
+            "headset": "󰋋",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["󰕿", "󰖀", "󰕾"]
+        },
+        "scroll-step": 2,
+        "on-click": "pavucontrol",
+        "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+    },
+
+    "network": {
+        "format-wifi": "󰤨  {essid}",
+        "format-ethernet": "󰈀  Ethernet",
+        "format-disconnected": "󰤭  Sin conexión",
+        "format-linked": "󰤫  {ifname}",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr} / {gwaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr} / {gwaddr}",
+        "on-click": "nm-connection-editor",
+        "interval": 5
+    },
+
+    "cpu": {
+        "format": "󰘚  {usage}%",
+        "tooltip-format": "CPU: {usage}% | Frecuencia: {avg_frequency} GHz",
+        "interval": 2,
+        "on-click": "kitty -1 btop"
+    },
+
+    "memory": {
+        "format": "󰍛  {used:0.1f}G",
+        "tooltip-format": "Usado: {used:0.1f}G / {total:0.1f}G\nDisponible: {avail:0.1f}G",
+        "interval": 5,
+        "on-click": "kitty -1 btop"
+    },
+
+    "custom/prev": {
+        "format": "󰒮",
+        "on-click": "playerctl previous",
+        "tooltip": false
+    },
+
+    "custom/next": {
+        "format": "󰒭",
+        "on-click": "playerctl next",
+        "tooltip": false
+    },
+
+    "mpris": {
+        "format": "{player_icon}  {title}  —  {artist}",
+        "format-paused": "󰏤  {title}  —  {artist}",
+        "format-stopped": "",
+        "player-icons": {
+            "default": "󰎈",
+            "spotify": "󰓇",
+            "firefox": "󰈹",
+            "chromium": "󰊯",
+            "brave": "󰖟",
+            "vlc": "󰕼"
+        },
+        "status-icons": {
+            "paused": "󰏤",
+            "playing": "󰎈",
+            "stopped": ""
+        },
+        "max-length": 60,
+        "tooltip-format": "{player}: {title}\n{artist} — {album}",
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
+    },
+
+    "tray": {
+        "spacing": 10,
+        "icon-size": 16,
+        "show-passive-items": false
+    }
+}

@@ -1,0 +1,126 @@
+/* Waybar - Material You theme */
+/* Auto-generado por matugen. Edita ~/.config/matugen/templates/waybar/style.css */
+
+@define-color background    #131315;
+@define-color surface_ctr   #201f21;
+@define-color surface_ctr_h #2a2a2b;
+@define-color on_surface    #e5e2e3;
+@define-color on_surface_v  #c8c6c7;
+@define-color primary       #c3c6d6;
+@define-color primary_ctr   #434654;
+@define-color outline_v     #474648;
+@define-color error         #ffb4ab;
+
+* {
+    font-family: "Google Sans Flex", "Rubik", "Geist", "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* ─── Barra unificada ─── */
+window#waybar {
+    background: @surface_ctr;
+    border-radius: 0;
+    border-bottom: 1px solid alpha(@outline_v, 0.4);
+    color: @on_surface;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    border: none;
+    padding: 2px 6px;
+}
+
+.modules-left {
+    margin-left: 24px;
+}
+
+/* ─── Media controls ─── */
+#custom-prev,
+#custom-next {
+    color: @on_surface_v;
+    padding: 0 6px;
+    border-radius: 12px;
+    font-size: 14px;
+    transition: color 150ms ease, background 150ms ease;
+}
+
+#custom-prev:hover,
+#custom-next:hover {
+    background: alpha(@primary_ctr, 0.5);
+    color: @primary;
+}
+
+/* ─── MPRIS (media) ─── */
+#mpris {
+    color: @primary;
+    font-style: italic;
+    padding: 0 12px;
+    border-radius: 12px;
+    transition: color 150ms ease, background 150ms ease;
+}
+
+#mpris:hover {
+    background: alpha(@primary_ctr, 0.5);
+    color: @on_surface;
+}
+
+#mpris.paused {
+    color: @on_surface_v;
+}
+
+/* ─── Clock ─── */
+#clock {
+    color: @on_surface;
+    font-weight: 600;
+    padding: 0 10px;
+}
+
+/* ─── Módulos ─── */
+#pulseaudio,
+#network,
+#cpu,
+#memory,
+#tray {
+    color: @on_surface_v;
+    padding: 0 8px;
+    border-radius: 12px;
+    transition: color 150ms ease, background 150ms ease;
+}
+
+#pulseaudio:hover,
+#network:hover,
+#cpu:hover,
+#memory:hover {
+    background: alpha(@primary_ctr, 0.5);
+    color: @primary;
+}
+
+#pulseaudio.muted {
+    color: @error;
+}
+
+#network.disconnected {
+    color: @error;
+}
+
+/* ─── Tray ─── */
+#tray {
+    padding: 0 6px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    color: @primary;
+}
