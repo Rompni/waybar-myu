@@ -1,6 +1,6 @@
-# Waybar Config
+# waybar-myu
 
-Barra de tareas minimalista con tema **Material You** y controles de media integrados.
+Waybar theme with **Material You** colors, media controls, and a clean minimal layout.
 
 ![preview](preview.png)
 
@@ -26,7 +26,7 @@ sudo pacman -S waybar playerctl
 
 ```bash
 git clone <url-del-repo>
-cd waybar-config
+cd waybar-myu
 chmod +x install.sh
 ./install.sh
 ```
